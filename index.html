@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>手把手帶你做！用 Google Antigravity 打造 16 格專屬 LINE 動態貼圖（從下載到上架完整教學）</title>
+  <style>
+    :root {
+      --line: #06C755;
+      --line-dark: #04a345;
+      --line-soft: #e9fbf0;
+      --ink: #161b26;
+      --muted: #526075;
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --border: #e4e9f2;
+      --code-bg: #111622;
+      --code-ink: #e8eefc;
+      --accent: #4f46e5;
+      --warn-bg: #fff9e6;
+      --warn-border: #f5c542;
+      --pink-bg: #fff1f5;
+      --pink-border: #f43f5e;
+      --shadow: 0 10px 30px rgba(17, 24, 39, 0.06);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.85;
+      font-size: 15.5px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b1324 0%, #132a23 55%, #065f35 100%);
+      color: #fff;
+      padding: 64px 24px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 82% 20%, rgba(6, 199, 85, 0.28), transparent 45%),
+                  radial-gradient(circle at 12% 85%, rgba(99, 102, 241, 0.22), transparent 45%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(6, 199, 85, 0.18);
+      border: 1px solid rgba(6, 199, 85, 0.5);
+      color: #86efac;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(27px, 3.5vw, 43px);
+      line-height: 1.28;
+      font-weight: 900;
+    }
+    .hero h1 span { color: #4ade80; }
+    .hero p {
+      margin: 0 0 24px;
+      font-size: 16.5px;
+      color: #d6e2ec;
+      max-width: 660px;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 7px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+    .hero-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+    }
+    .hero-card-flex {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .hero-card img.ref {
+      width: 112px;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 16px;
+      background: #fff;
+      border: 3px solid rgba(255,255,255,0.85);
+    }
+    .hero-card .arrow {
+      font-size: 26px;
+      font-weight: 900;
+      color: #4ade80;
+    }
+    .hero-card img.apng {
+      width: 152px;
+      height: 128px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 14px rgba(0,0,0,0.35));
+    }
+    .hero-card-cap {
+      margin-top: 12px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    /* Main Layout */
+    .layout {
+      max-width: 1180px;
+      margin: 32px auto 72px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 265px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .toc {
+      position: sticky;
+      top: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      box-shadow: var(--shadow);
+    }
+    .toc-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin: 0 0 12px 10px;
+    }
+    .toc a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      color: #334155;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.15s;
+      margin-bottom: 2px;
+    }
+    .toc a:hover { background: #f1f5f9; color: var(--ink); }
+    .toc a.active { background: var(--line-soft); color: var(--line-dark); }
+    .toc-num {
+      display: inline-flex;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: #e2e8f0;
+      color: #334155;
+      flex-shrink: 0;
+    }
+    .toc a.active .toc-num { background: var(--line); color: #fff; }
+
+    /* Content Sections */
+    .content { display: flex; flex-direction: column; gap: 30px; min-width: 0; }
+    section.step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 34px 36px;
+      box-shadow: var(--shadow);
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .step-badge {
+      background: linear-gradient(135deg, var(--line), var(--line-dark));
+      color: #fff;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 6px 13px;
+      border-radius: 10px;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+    }
+    .step h2 {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    h3 {
+      font-size: 17.5px;
+      font-weight: 800;
+      margin: 24px 0 10px;
+      color: #1e293b;
+    }
+    p { margin: 0 0 14px; color: #334155; }
+    code {
+      background: #eef2f7;
+      color: #0f172a;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      font-family: "Consolas", "Noto Sans TC", monospace;
+    }
+
+    /* Lists */
+    ol.guide-list, ul.guide-list {
+      margin: 0 0 18px;
+      padding-left: 22px;
+      color: #334155;
+    }
+    ol.guide-list li, ul.guide-list li { margin-bottom: 10px; }
+    ol.guide-list li strong, ul.guide-list li strong { color: var(--ink); }
+
+    /* Callouts */
+    .callout {
+      border-radius: 14px;
+      padding: 16px 19px;
+      margin: 18px 0;
+      font-size: 14.8px;
+      border-left: 4px solid var(--line);
+      background: var(--line-soft);
+      color: #14432a;
+    }
+    .callout.warn {
+      background: var(--warn-bg);
+      border-left-color: var(--warn-border);
+      color: #6b4c00;
+    }
+    .callout.info {
+      background: #eef2ff;
+      border-left-color: var(--accent);
+      color: #27236b;
+    }
+    .callout.tip-pink {
+      background: var(--pink-bg);
+      border-left-color: var(--pink-border);
+      color: #7f1d32;
+    }
+    .callout strong { display: inline-block; margin-bottom: 2px; }
+
+    /* Simulated Chat Bubbles (Real conversation look!) */
+    .chat-demo {
+      background: #edf2f8;
+      border: 1px solid #dce5f2;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin: 18px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .chat-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #64748b;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+    .bubble-row { display: flex; flex-direction: column; }
+    .bubble-row.me { align-items: flex-end; }
+    .bubble-row.ai { align-items: flex-start; }
+    .bubble-who {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 4px;
+      padding: 0 6px;
+    }
+    .bubble {
+      max-width: 86%;
+      padding: 11px 15px;
+      border-radius: 16px;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+    .bubble-row.me .bubble {
+      background: #06C755;
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .bubble-row.ai .bubble {
+      background: #fff;
+      color: #1e293b;
+      border: 1px solid #e2e8f0;
+      border-bottom-left-radius: 4px;
+    }
+
+    /* Prompt Box */
+    .prompt-box {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 16px 0;
+      border: 1px solid #242d42;
+    }
+    .prompt-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: #1a2234;
+      border-bottom: 1px solid #28334c;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+    .copy-btn {
+      background: var(--line);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+      font-family: inherit;
+    }
+    .copy-btn:hover { background: var(--line-dark); }
+    .copy-btn:active { transform: scale(0.96); }
+    .copy-btn.copied { background: #3b82f6; }
+    .prompt-body {
+      padding: 16px 18px;
+      margin: 0;
+      font-family: "Noto Sans TC", "Consolas", monospace;
+      font-size: 14px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 16px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 11px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f8fafc;
+      font-weight: 800;
+      color: #1e293b;
+    }
+    tr:nth-child(even) td { background: #fcfdff; }
+
+    /* Figures */
+    figure {
+      margin: 18px 0;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      cursor: zoom-in;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+    figcaption {
+      margin-top: 10px;
+      font-size: 13.8px;
+      color: var(--muted);
+    }
+
+    /* Two-column photo tips */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 225px;
+      gap: 24px;
+      align-items: center;
+    }
+    .ref-preview {
+      background: #fff;
+      border: 2px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+    .ref-preview img {
+      width: 100%;
+      max-width: 185px;
+      border-radius: 12px;
+      cursor: zoom-in;
+    }
+    .ref-preview span {
+      display: block;
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* OK vs NG Photo Cards */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .cmp-card {
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 14.5px;
+    }
+    .cmp-card.ok {
+      background: #ecfdf5;
+      border: 1px solid #86efac;
+    }
+    .cmp-card.ng {
+      background: #fff1f2;
+      border: 1px solid #fda4af;
+    }
+    .cmp-card h4 {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+    .cmp-card.ok h4 { color: #166534; }
+    .cmp-card.ng h4 { color: #9f1239; }
+    .cmp-card ul { margin: 0; padding-left: 18px; }
+    .cmp-card li { margin-bottom: 5px; }
+
+    /* Pipeline flow */
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .flow-node {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 12px;
+      text-align: center;
+    }
+    .flow-node .icon { font-size: 26px; margin-bottom: 6px; }
+    .flow-node .title { font-weight: 800; font-size: 14.5px; color: var(--ink); margin-bottom: 5px; }
+    .flow-node .desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* Interactive Live APNG Gallery */
+    .gallery-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0 14px;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .bg-switcher { display: flex; gap: 8px; flex-wrap: wrap; }
+    .bg-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .bg-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .replay-btn {
+      background: var(--line);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .replay-btn:hover { background: var(--line-dark); }
+
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .sticker-card {
+      border-radius: 14px;
+      padding: 10px 8px 8px;
+      text-align: center;
+      border: 1px solid rgba(0,0,0,0.08);
+      transition: transform 0.15s;
+    }
+    .sticker-card:hover { transform: translateY(-3px); }
+    .sticker-card img {
+      width: 100%;
+      aspect-ratio: 320 / 270;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+    .sticker-label {
+      margin-top: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .sticker-note {
+      font-size: 11.5px;
+      margin-top: 3px;
+      opacity: 0.85;
+    }
+
+    /* Gallery themes */
+    .theme-line-light .sticker-card { background: #8CABD9; color: #0f172a; }
+    .theme-line-light .sticker-label { background: rgba(255,255,255,0.88); color: #1e293b; }
+
+    .theme-line-dark .sticker-card { background: #1e222b; border-color: #334155; color: #cbd5e1; }
+    .theme-line-dark .sticker-label { background: rgba(255,255,255,0.12); color: #e2e8f0; }
+
+    .theme-checker .sticker-card {
+      background-image:
+        linear-gradient(45deg, #2d3340 25%, transparent 25%),
+        linear-gradient(-45deg, #2d3340 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #2d3340 75%),
+        linear-gradient(-45deg, transparent 75%, #2d3340 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0px;
+      background-color: #3b4252;
+      color: #e2e8f0;
+    }
+    .theme-checker .sticker-label { background: rgba(0,0,0,0.55); color: #f8fafc; }
+
+    /* Prompt Builder */
+    .builder {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-top: 18px;
+    }
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .builder label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+    .builder input, .builder textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+    }
+    .builder textarea { min-height: 78px; resize: vertical; }
+
+    /* Checklist */
+    .checklist { list-style: none; padding: 0; margin: 14px 0; }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: #fcfdff;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .checklist li.done {
+      background: var(--line-soft);
+      border-color: #86efac;
+      text-decoration: line-through;
+      color: #166534;
+    }
+    .checklist input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--line);
+      margin-top: 4px;
+      cursor: pointer;
+    }
+    .progress-bar-wrap {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 18px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--line), #22c55e);
+      transition: width 0.25s;
+    }
+
+    /* Main & Tab Live Showcase */
+    .maintab-showcase {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #232834;
+      border-radius: 16px;
+      color: #e2e8f0;
+      margin: 16px 0;
+    }
+    .maintab-item { text-align: center; }
+    .maintab-item img {
+      border: 1px dashed rgba(255,255,255,0.35);
+      border-radius: 12px;
+      padding: 6px;
+      background: rgba(255,255,255,0.05);
+    }
+    .maintab-item .cap { margin-top: 8px; font-size: 13.5px; font-weight: 700; }
+
+    /* FAQ accordion */
+    details.faq {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      background: #fcfdff;
+    }
+    details.faq summary {
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--ink);
+      list-style: none;
+    }
+    details.faq summary::before {
+      content: "▸ ";
+      color: var(--line-dark);
+    }
+    details.faq[open] summary::before { content: "▾ "; }
+    details.faq p { margin: 10px 0 2px; font-size: 14.5px; }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 15, 28, 0.88);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 92vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px 48px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+      .flow { grid-template-columns: repeat(2, 1fr); }
+      .sticker-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col, .compare-grid, .builder-grid { grid-template-columns: 1fr; }
+      section.step { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">🚀 零基礎手把手實戰・完全不用會畫畫也不用會寫程式</div>
+        <h1>1 張照片變出 <span>16 格專屬 LINE 動態貼圖</span>！Google Antigravity 從下載到上架超白話教學</h1>
+        <p>以前想做一套會動的 LINE 貼圖，要學畫畫、要學去背、還要研究什麼是 APNG、最後還要一張張手動上傳到眼花。這篇教學直接帶你用 <strong>Google Antigravity</strong>，像跟朋友傳訊息聊天一樣，從下載軟體開始，一步步把你自己的照片變成 16 張會動的立體字貼圖，甚至直接請 AI 幫你連上 LINE 後台一次傳好！</p>
+        <div class="hero-pills">
+          <div class="pill">🙅 不用會畫畫／不用 Photoshop</div>
+          <div class="pill">🖼️ 只要 1 張自己的照片</div>
+          <div class="pill">🔤 繁體 3D 立體字保證 0 錯字</div>
+          <div class="pill">🎬 直接輸出 LINE 官方 APNG</div>
+          <div class="pill">🤖 連 LINE 後台都幫你傳好</div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-flex">
+          <img class="ref" src="assets/reference.jpg" alt="原始主角照片" />
+          <div class="arrow">➜</div>
+          <img class="apng" id="heroApng" src="assets/stickers/04.png" alt="動態 APNG 貼圖範例" />
+        </div>
+        <div class="hero-card-cap">把左邊這張照片丟進去 ➜ 變成右邊這種會動的 320×270 透明貼圖！</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <div class="layout">
+    <!-- Sticky TOC -->
+    <nav class="toc" aria-label="目錄">
+      <div class="toc-title">📖 跟著做步驟目錄</div>
+      <a href="#step0" class="active"><span class="toc-num">0</span>下載與安裝 Antigravity</a>
+      <a href="#step1"><span class="toc-num">1</span>挑張好照片上傳</a>
+      <a href="#step2"><span class="toc-num">2</span>貼上靈魂主 Prompt</a>
+      <a href="#step3"><span class="toc-num">3</span>16 格動態實機看成果</a>
+      <a href="#step4"><span class="toc-num">4</span>遇到生圖上限別慌張</a>
+      <a href="#step5"><span class="toc-num">5</span>補做 main.png 與 tab.png</a>
+      <a href="#step6"><span class="toc-num">6</span>為什麼不是 GIF？打包 ZIP</a>
+      <a href="#step7"><span class="toc-num">7</span>讓 AI 幫你連 LINE 上傳</a>
+      <a href="#step8"><span class="toc-num">8</span>送審前 5 分鐘檢查＋Q&amp;A</a>
+      <a href="#appendix"><span class="toc-num">★</span>全流程 Prompt 懶人包</a>
+    </nav>
+
+    <main class="content">
+
+      <!-- STEP 0 -->
+      <section class="step" id="step0">
+        <div class="step-header">
+          <span class="step-badge">STEP 0</span>
+          <h2>先下載 Google Antigravity（完全不用怕，3 分鐘裝好！）</h2>
+        </div>
+        <p>先說重點：你可能聽過別人說 Antigravity 是「工程師用的 AI 開發工具」，<strong>千萬別被這幾個字嚇跑！</strong>你就把它想像成「<strong>住在你電腦裡的超強全能小幫手</strong>」——跟一般網頁版聊天 AI 最大的差別是，它可以直接幫你<strong>操作電腦裡的圖片檔、自動去背轉檔、打包壓縮檔，甚至打開內建瀏覽器幫你操作網頁</strong>。</p>
+
+        <h3>📥 安裝超簡單 4 步驟</h3>
+        <ol class="guide-list">
+          <li><strong>打開官方網站</strong>：用 Chrome 或 Edge 前往 <a href="https://antigravity.google" target="_blank" rel="noopener">https://antigravity.google</a>（如果要看官方說明可點 <a href="https://antigravity.google/docs" target="_blank" rel="noopener">官方文件</a>），按下大大的 <strong>Download（下載）</strong> 按鈕。</li>
+          <li><strong>選對你的電腦版本</strong>：
+            <ul>
+              <li>用 <strong>Windows 電腦</strong>：下載 <code>.exe</code> 安裝檔，點兩下後一路按「下一步 → 安裝 → 完成」就好，完全不用改設定。</li>
+              <li>用 <strong>Mac 電腦</strong>：下載 <code>.dmg</code>（近幾年買的 M1/M2/M3/M4 選 Apple Silicon，舊款選 Intel），打開後把圖示拖進「應用程式」資料夾。</li>
+            </ul>
+          </li>
+          <li><strong>用 Google 帳號登入</strong>：打開 Antigravity 後，用你平常的 Gmail 帳號登入即可。</li>
+          <li><strong>準備一個專屬資料夾（小建議）</strong>：你可以在桌面或文件裡先建一個空資料夾叫 <code>我的LINE貼圖</code>，在 Antigravity 裡把它設成工作區（Workspace），這樣待會生出來的所有圖片、壓縮檔都會整整齊齊收在同一個地方，不怕找不到！</li>
+        </ol>
+
+        <div class="callout">
+          <strong>💬 口語白話提醒：</strong>進到畫面後你會看到一個對話框（就像平常跟 ChatGPT 或 Gemini 聊天一樣）。在畫面角落的模型選單，建議選 <strong>Gemini 較高階的版本</strong>（例如 Gemini 4 / Pro 系列），它理解中文細微要求（像是「可愛中帶點霸氣」、「翻白眼」）會精準非常多！
+        </div>
+      </section>
+
+      <!-- STEP 1 -->
+      <section class="step" id="step1">
+        <div class="step-header">
+          <span class="step-badge">STEP 1</span>
+          <h2>挑一張「最像你」的主角照片，丟進對話框</h2>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <p>這一步決定了後面 16 張貼圖「像不像本人」！你可以直接傳<strong>自己的正面生活照</strong>，或是像本次示範一樣，先用一張已經畫好的 Q 版人物圖當基準，出來的風格會更統一、更好看。</p>
+            <h3>🖱️ 怎麼把照片傳給 Antigravity？</h3>
+            <ol class="guide-list">
+              <li>直接從電腦資料夾把照片<strong>滑鼠左鍵按住、拖進 Antigravity 的輸入框裡放開</strong>；或是點輸入框旁邊的 <strong>「＋」／迴紋針</strong> 按鈕選檔案。</li>
+              <li>看到輸入框上方出現照片的小縮圖，就代表附檔成功了！</li>
+              <li><strong>⚠️ 先不要急著按 Enter 送出！</strong>請直接接著進行 STEP 2，把我們準備好的指令（Prompt）貼在同一則訊息裡再一起送出。</li>
+            </ol>
+          </div>
+          <div class="ref-preview">
+            <img src="assets/reference.jpg" alt="本次實戰上傳的主角參考圖" class="zoomable" />
+            <span>👆 本次實戰上傳的主角圖<br/>（五官清楚、招牌捲髮、嘴角小痣超好認！）</span>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="cmp-card ok">
+            <h4>✅ 挑這種照片，成品會超像超可愛！</h4>
+            <ul>
+              <li>正面看鏡頭、光線明亮均勻（不要逆光黑臉）。</li>
+              <li>照片裡只有「主角 1 個人」，背景越乾淨越好。</li>
+              <li>五官與髮型清楚，有明顯個人特徵（如捲髮、眼鏡、酒窩、小痣）AI 會乖乖幫你保留！</li>
+            </ul>
+          </div>
+          <div class="cmp-card ng">
+            <h4>❌ 避開這種 NG 照片，不然 AI 會臉盲</h4>
+            <ul>
+              <li>大合照（AI 會不知道你要畫哪一位）。</li>
+              <li>戴大墨鏡、口罩，或頭髮遮住半張臉。</li>
+              <li>大側臉、低頭照、濾鏡開太重導致五官模糊。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="step" id="step2">
+        <div class="step-header">
+          <span class="step-badge">STEP 2</span>
+          <h2>貼上這段「靈魂主 Prompt」，一次交代所有細節！</h2>
+        </div>
+        <p>很多人用 AI 做貼圖會失敗（一下變簡體字、一下字被切掉、一下 16 張都穿同一件衣服），90% 都是因為指令寫得太模糊。下面這段是我們這次實測<strong>一次就大成功</strong>的原版 Prompt，你可以直接按右上角按鈕複製起來用：</p>
+
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span>PROMPT #1 — 16 格專屬 LINE 動態貼圖主指令（點右邊直接複製！）</span>
+            <button class="copy-btn" data-copy="prompt1">複製 Prompt</button>
+          </div>
+          <pre class="prompt-body" id="prompt1">請將這張人物圖片製作一套專屬 16 格 LINE 貼圖。人物設計為 2.8 頭身，人物可愛、時尚、俏皮又帶點霸氣，依中文的場景變化服裝。每格不同表情、動作、服裝及小道具。
+繁體中文搭配立體字體，字體大、醒目、清楚易讀。不可錯字、遮擋或裁切。
+16 張貼圖文字：1. 收到 2. 好滴～ 3. 謝謝 4. 恭喜 5. 笑屎 6. Hi 7. 我處理 8. 驚！ 9. 太棒了 10. 撥髮 11. 小的告辭 12. 小事兒 13. 生日快樂 14. 加油！ 15. 抱～ 16. 帶賽
+每張依照中文的語意，自然呈現不同情緒、表情、手勢及動作，例如開心、翻白眼等。
+每張貼圖規格：
+* 16張png圖片。
+* 尺寸 寬320×高270px。完全透明背景。
+* 輸出符合LINE規格的APNG（.png），每張小於1MB。</pre>
+        </div>
+
+        <h3>🧐 白話拆解：為什麼這幾句話一定要寫？</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:150px;">Prompt 裡的這句</th>
+                <th>白話翻譯：少了它會發生什麼慘劇？</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><code>2.8 頭身</code></strong></td>
+                <td>2 頭身太像小嬰兒、衣服不好看；3 頭身又少了 Q 版的萌感。<strong>2.8 頭身</strong>剛好頭夠大（表情超清楚）、身體比例又夠修長（穿搭超時尚）！</td>
+              </tr>
+              <tr>
+                <td><strong><code>依中文場景變化服裝＋小道具</code></strong></td>
+                <td>沒寫這句，AI 會偷懶讓主角 16 張都穿原本那套藍 T 恤配牛仔褲！加了這句後，它會自動配出「我處理＝黑金西裝墨鏡」、「小的告辭＝現代漢服」、「帶賽＝開花破雨傘＋烏雲」，整套貼圖瞬間變超值！</td>
+              </tr>
+              <tr>
+                <td><strong><code>繁體中文立體字、不可錯字遮擋裁切</code></strong></td>
+                <td><strong>全篇最重要的一句！</strong>以前讓生圖 AI 直接畫中文字，常把「撥髮」「帶賽」畫成外星文或簡體字。寫出這條硬規定後，Antigravity 會聰明改用「AI 專心畫人 ＋ 電腦程式疊上正版繁體粗體 3D 字」，<strong>100% 零錯字、絕不壓臉、絕不切邊</strong>！</td>
+              </tr>
+              <tr>
+                <td><strong><code>16 句文字清單</code></strong></td>
+                <td>建議混搭 3 種日常情境，朋友收到才會天天用：<br/>• <strong>工作萬用</strong>：收到、好滴～、我處理、小事兒、謝謝<br/>• <strong>搞笑吐槽</strong>：笑屎、驚！、撥髮、小的告辭、帶賽<br/>• <strong>暖心祝賀</strong>：Hi、恭喜、太棒了、生日快樂、加油！、抱～</td>
+              </tr>
+              <tr>
+                <td><strong><code>320×270、透明背景、APNG &lt; 1MB</code></strong></td>
+                <td>直接把 LINE Creators Market 的硬性規定講清楚，省得事後一張張自己改尺寸、去背、壓縮檔案。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Prompt Customizer -->
+        <div class="builder">
+          <h3 style="margin-top:0;">🛠️ 懶人改造機：把文字換成你的專屬口頭禪！</h3>
+          <p style="font-size:14px; margin-bottom:12px;">如果你想要「上班厭世版」、「情侶放閃版」或「媽媽群組版」，直接改下面三個格子，底下就會立刻幫你組好專屬 Prompt：</p>
+          <div class="builder-grid">
+            <div>
+              <label for="bRatio">想要幾頭身？（推薦 2.5～3 頭身）</label>
+              <input id="bRatio" type="text" value="2.8 頭身" />
+            </div>
+            <div>
+              <label for="bStyle">主角個性與畫風</label>
+              <input id="bStyle" type="text" value="可愛、時尚、俏皮又帶點霸氣" />
+            </div>
+          </div>
+          <div>
+            <label for="bTexts">換成你的 16 句貼圖文字（每句建議 1～4 個字，在手機上最大最清楚！）</label>
+            <textarea id="bTexts">1. 收到 2. 好滴～ 3. 謝謝 4. 恭喜 5. 笑屎 6. Hi 7. 我處理 8. 驚！ 9. 太棒了 10. 撥髮 11. 小的告辭 12. 小事兒 13. 生日快樂 14. 加油！ 15. 抱～ 16. 帶賽</textarea>
+          </div>
+          <div class="prompt-box" style="margin-bottom:0;">
+            <div class="prompt-head">
+              <span>✨ 你的專屬客製化 Prompt（隨時自動更新）</span>
+              <button class="copy-btn" data-copy="customPrompt">複製這段 Prompt</button>
+            </div>
+            <pre class="prompt-body" id="customPrompt"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="step" id="step3">
+        <div class="step-header">
+          <span class="step-badge">STEP 3</span>
+          <h2>按下送出後會發生什麼事？幕後黑科技＋16 格實機動態搶先看！</h2>
+        </div>
+        <p>當你把照片＋Prompt 送出去後，就可以先喝口水看 Antigravity 自己忙起來啦！它在背後會自動幫你完成這 4 件超級麻煩的工作：</p>
+
+        <div class="flow">
+          <div class="flow-node">
+            <div class="icon">🎨</div>
+            <div class="title">1. 專心畫 16 個角色</div>
+            <div class="desc">同時開好幾個小分身生圖，每張都是純白底、無文字、不同穿搭道具，五官還緊緊鎖定你本人！</div>
+          </div>
+          <div class="flow-node">
+            <div class="icon">✂️</div>
+            <div class="title">2. 寫程式自動去背</div>
+            <div class="desc">自動把白底清得乾乾淨淨，還會順手修掉邊緣毛躁的白邊，放進深色聊天室完全不露餡。</div>
+          </div>
+          <div class="flow-node">
+            <div class="icon">🔤</div>
+            <div class="title">3. 疊上 3D 繁體立體字</div>
+            <div class="desc">直接呼叫電腦裡的繁體正黑粗體字，做出漸層＋立體厚度＋粗白外框＋陰影，絕不寫錯字！</div>
+          </div>
+          <div class="flow-node">
+            <div class="icon">🎬</div>
+            <div class="title">4. 加上動畫轉 APNG</div>
+            <div class="desc">幫「笑屎」加狂震噴淚、「驚！」加閃電、「帶賽」加飄落雨滴，再無損壓縮到每張小於 1MB！</div>
+          </div>
+        </div>
+
+        <h3>✨ 眼見為憑！下面 16 張全都是「真的會動」的 APNG 貼圖</h3>
+        <p>點點看下面的按鈕，切換成 <strong>LINE 淺色聊天室／深色模式／透明棋盤格</strong>，你會發現就算在全黑背景下，角色邊緣和立體白邊字一樣超清晰！（因為 LINE 動態貼圖預設播 2 次會停住，想再看一次按右邊的「🔄 重播全部動態」就行！）</p>
+
+        <div class="gallery-toolbar">
+          <div class="bg-switcher">
+            <button class="bg-btn active" data-theme="theme-line-light">💬 LINE 淺色聊天室</button>
+            <button class="bg-btn" data-theme="theme-line-dark">🌙 LINE 深色模式</button>
+            <button class="bg-btn" data-theme="theme-checker">🏁 透明棋盤格</button>
+          </div>
+          <button class="replay-btn" id="replayAll">🔄 重播全部動態</button>
+        </div>
+
+        <div class="sticker-grid theme-line-light" id="stickerGrid"></div>
+
+        <figure>
+          <img src="assets/preview_grid_16.png" alt="16 格完整黑底棋盤格預覽總表" class="zoomable" />
+          <figcaption>圖：Antigravity 做完後會自動合出一張「4×4 黑底棋盤格總覽圖」讓你一次驗收全部 16 張（點圖片可以放大看細節！）</figcaption>
+        </figure>
+      </section>
+
+      <!-- STEP 4 -->
+      <section class="step" id="step4">
+        <div class="step-header">
+          <span class="step-badge">STEP 4</span>
+          <h2>實戰超常撞牆：生到一半跳出「圖片配額上限」怎麼辦？</h2>
+        </div>
+        <p>先幫你打個預防針！一次要 AI 連續畫 16 張精緻人物圖，很常會發生像我們這次一樣的狀況——<strong>畫完前 10 張，第 11 張突然跳出「本日／本時段生圖額度已滿，幾小時後重置」</strong>。</p>
+        <p>遇到這件事<strong>完全不用慌，也絕對不用重頭再來！</strong>因為 Antigravity 早就把前面畫好的 10 張圖跟整套設定檔乖乖存起來了。</p>
+
+        <div class="chat-demo">
+          <div class="chat-title">💬 真實實戰對話重現（配額重置後這樣講最快！）</div>
+          <div class="bubble-row me">
+            <div class="bubble-who">你（等配額時間到之後）</div>
+            <div class="bubble">補完剩下 6 張，APNG不用，先靜態的就好</div>
+          </div>
+          <div class="bubble-row ai">
+            <div class="bubble-who">Antigravity</div>
+            <div class="bubble">收到！馬上補齊第 10、11、12、14、15、16 張角色圖，4 秒就幫你輸出全部 16 張靜態透明 PNG 跟 4×4 預覽總表，你先檢查看看滿不滿意～</div>
+          </div>
+          <div class="bubble-row me">
+            <div class="bubble-who">你（看完 16 格總表超滿意！）</div>
+            <div class="bubble">把這 16 張全部轉成 LINE 規格 APNG 動態貼圖</div>
+          </div>
+          <div class="bubble-row ai">
+            <div class="bubble-who">Antigravity</div>
+            <div class="bubble">沒問題！約 15 秒全部轉檔完成，16 張皆為 320×270 透明 APNG，每張都小於 1MB！</div>
+          </div>
+        </div>
+
+        <div class="callout tip-pink">
+          <strong>💖 過來人超推小撇步：為什麼要先出「靜態版」？</strong><br/>
+          因為產出 16 張靜態圖只要 <strong>4 秒</strong>，如果有哪一張你覺得「欸～第 8 張的字想再大一點」或「第 15 張想換件衣服」，這時候微調超快！等 16 張靜態都確認 100 分了，再叫它一口氣全轉成動態 APNG，完全不浪費時間！
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span>PROMPT #2 — 補齊剩餘張數（先看靜態版）</span>
+            <button class="copy-btn" data-copy="prompt2">複製 Prompt</button>
+          </div>
+          <pre class="prompt-body" id="prompt2">補完剩下 6 張，APNG不用，先靜態的就好</pre>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span>PROMPT #3 — 靜態確認 OK 後，一鍵全轉 LINE APNG</span>
+            <button class="copy-btn" data-copy="prompt3">複製 Prompt</button>
+          </div>
+          <pre class="prompt-body" id="prompt3">把這 16 張全部轉成 LINE 規格 APNG 動態貼圖</pre>
+        </div>
+      </section>
+
+      <!-- STEP 5 -->
+      <section class="step" id="step5">
+        <div class="step-header">
+          <span class="step-badge">STEP 5</span>
+          <h2>別忘了上架必備的兩張小圖：<code>main.png</code> 和 <code>tab.png</code>！</h2>
+        </div>
+        <p>做完 16 張貼圖本體還差最後兩張「門面圖」，沒有它們 LINE 後台是不會讓你送審的喔！它們分別長這樣：</p>
+        <ul class="guide-list">
+          <li><strong><code>main.png</code>（240 × 240 px，動態 APNG）</strong>：就是你在 LINE 貼圖小舖滑來滑去時看到的「<strong>封面大圖</strong>」，別人第一眼看到的就是它！</li>
+          <li><strong><code>tab.png</code>（96 × 74 px，⚠️ 必須是靜態 PNG）</strong>：就是聊天室打開貼圖選單時，上面那一排小小的「<strong>分類小頭像</strong>」。因為真的超級小一格，所以我們讓 Antigravity 特別裁成<strong>大頭微笑特寫</strong>，才不會縮成一團看不出是誰！</li>
+        </ul>
+
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span>PROMPT #4 — 一句話請 AI 補做封面主圖與標籤圖示</span>
+            <button class="copy-btn" data-copy="prompt4">複製 Prompt</button>
+          </div>
+          <pre class="prompt-body" id="prompt4">還需要 main.png（240×240） tab.png</pre>
+        </div>
+
+        <div class="maintab-showcase">
+          <div class="maintab-item">
+            <img src="assets/stickers/main.png" width="180" height="180" alt="main.png 動態 APNG" />
+            <div class="cap">main.png（240×240 動態封面・519 KB）</div>
+          </div>
+          <div class="maintab-item">
+            <img src="assets/stickers/tab.png" width="96" height="74" alt="tab.png 靜態 PNG" />
+            <div class="cap">tab.png（96×74 靜態大頭特寫・11.4 KB）</div>
+          </div>
+        </div>
+
+        <div class="callout info">
+          <strong>🎨 想換別張當封面嗎？</strong>只要直接跟 Antigravity 說：「<code>幫我把 main.png 換成第 4 張恭喜那張，tab.png 換成第 1 張敬禮那張</code>」，3 秒鐘就幫你換好！
+        </div>
+      </section>
+
+      <!-- STEP 6 -->
+      <section class="step" id="step6">
+        <div class="step-header">
+          <span class="step-badge">STEP 6</span>
+          <h2>新手最常搞混：動態貼圖不是 GIF！＆一鍵打包成上傳用 ZIP</h2>
+        </div>
+        <p>做到這一步，幾乎每個第一次上架的人都會問同一個問題：</p>
+
+        <div class="chat-demo">
+          <div class="chat-title">💬 99% 新手都會問的經典問題</div>
+          <div class="bubble-row me">
+            <div class="bubble-who">你</div>
+            <div class="bubble">若line上傳動態貼圖要給gif?</div>
+          </div>
+          <div class="bubble-row ai">
+            <div class="bubble-who">Antigravity</div>
+            <div class="bubble"><strong>不用 GIF！</strong>LINE 官方不接受 GIF，動態貼圖只吃 <strong>APNG</strong>（副檔名是 <code>.png</code>）。而且如果用 ZIP 批次上傳，裡面的檔名必須改成純數字 <code>01.png</code>～<code>16.png</code>（不能有中文字），我幫你一鍵改名打包好！</div>
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <strong>⚠️ 超多人誤會的小坑（Windows 用戶必看）：</strong><br/>
+          如果你在 Windows 資料夾裡直接點兩下打開 APNG（<code>.png</code>），Windows 內建相片檢視器常常只會停在第一格不會動，<strong>千萬別以為它壞掉了！</strong>只要把檔案直接<strong>拖進 Chrome 或 Edge 瀏覽器</strong>，就會看到它活蹦亂跳地動起來喔！
+        </div>
+
+        <h3>📋 LINE 動態貼圖官方規格總整理（Antigravity 已全部自動搞定）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>檢查項目</th>
+                <th>LINE 官方硬規定</th>
+                <th>我們產出的結果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>圖片格式</strong></td>
+                <td>APNG（副檔名 <code>.png</code>），<strong>不收 GIF</strong></td>
+                <td>✅ 標準無損 APNG（<code>.png</code>）</td>
+              </tr>
+              <tr>
+                <td><strong>畫布尺寸</strong></td>
+                <td>最大寬 320 × 高 270 px，必須完全透明底</td>
+                <td>✅ 精準 320 × 270 px 透明底</td>
+              </tr>
+              <tr>
+                <td><strong>動作長度</strong></td>
+                <td>5～20 格、播放 1～4 秒（整數秒）、循環 1～4 次且總長 ≤ 4 秒</td>
+                <td>✅ 12 格 / 6fps ＝ 2 秒 × 2 次 ＝ 4 秒</td>
+              </tr>
+              <tr>
+                <td><strong>檔案容量</strong></td>
+                <td>單張貼圖 ≤ 1 MB；整包 ZIP ≤ 20 MB</td>
+                <td>✅ 每張 623～973 KB；整包 ZIP 13.56 MB</td>
+              </tr>
+              <tr>
+                <td><strong>ZIP 檔名</strong></td>
+                <td><code>01.png</code>～<code>16.png</code> ＋ <code>main.png</code> ＋ <code>tab.png</code>（禁止中文、不可多包一層資料夾）</td>
+                <td>✅ 18 個檔案平整排在 ZIP 根目錄</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span>PROMPT #5 — 自動改純數字檔名＋打包 LINE 上傳專用 ZIP</span>
+            <button class="copy-btn" data-copy="prompt5">複製 Prompt</button>
+          </div>
+          <pre class="prompt-body" id="prompt5">好，幫我把這 16 張 APNG 加上 main.png、tab.png 重新命名成 01.png～16.png，打包成可直接批次上傳 LINE Creators Market 的 ZIP 壓縮檔</pre>
+        </div>
+      </section>
+
+      <!-- STEP 7 -->
+      <section class="step" id="step7">
+        <div class="step-header">
+          <span class="step-badge">STEP 7</span>
+          <h2>終極懶人大招：叫 Antigravity 直接連上 LINE 幫你傳上去！</h2>
+        </div>
+        <p>打包好 ZIP 之後，如果你懶得自己點開 LINE Creators Market 填表單、找按鈕、選檔案，你可以直接開口問它這句：</p>
+
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span>PROMPT #6 — 啟動內建瀏覽器，讓 AI 幫你建草稿＋上傳 ZIP</span>
+            <button class="copy-btn" data-copy="prompt6">複製 Prompt</button>
+          </div>
+          <pre class="prompt-body" id="prompt6">你可以幫我連上line幫我傳?</pre>
+        </div>
+
+        <h3>🛡️ 不用擔心帳密外洩！看它怎麼「安全人機協作」</h3>
+        <ol class="guide-list">
+          <li><strong>AI 開網頁，遇到登入自動停手</strong>：Antigravity 會自己打開內建瀏覽器前往 LINE Creators Market（<code>creator.line.me</code>），看到需要登入 LINE 時會立刻停下來通知你，<strong>完全不會跟你要帳號密碼</strong>。</li>
+          <li><strong>你拿手機掃個 QR Code 就好</strong>：你直接在右側瀏覽器畫面用手機 LINE 掃碼登入，看到自己的個人管理頁面後，在對話框回一句「<strong>好了</strong>」。</li>
+          <li><strong>泡杯咖啡看 AI 自動填單＋上傳</strong>：你說完「好了」之後，Antigravity 會自動幫你點「新增 → 貼圖 → 動態貼圖」、填好暫用英文標題與版權、勾選「使用 AI 製作」、把貼圖張數從預設 8 張改成 <strong>16 張</strong>，然後自動點「上傳壓縮檔」把剛剛那包 <code>line_stickers_16_apng.zip</code> 傳上去！</li>
+          <li><strong>18/18 全部通過驗證，停在「送出申請」前交還給你</strong>：上傳成功後，它會幫你檢查有沒有任何紅字錯誤，而且<strong>絕對不會偷按「送出申請」</strong>，讓你親自確認標題和售價都滿意再按送審！</li>
+        </ol>
+
+        <figure>
+          <img src="assets/antigravity_browser_step1.png" alt="Antigravity 自動操作 LINE Creators Market 切換貼圖圖片分頁畫面" class="zoomable" />
+          <figcaption><strong>實戰畫面 ①（自動操作中）：</strong>左邊是你在對話框回了一句「好了」，右邊 Antigravity 內建瀏覽器的滑鼠就自己動起來！你可以即時看到黑色提示氣泡 <code>Click the "貼圖圖片" tab...</code>，下方還有紅色 <strong>■ Stop</strong> 按鈕，隨時想接手都可以一秒喊停！（點圖可放大）</figcaption>
+        </figure>
+
+        <figure>
+          <img src="assets/antigravity_browser_step2.jpg" alt="Antigravity 自動上傳 16 張動態貼圖 ZIP 完成畫面" class="zoomable" />
+          <figcaption><strong>實戰畫面 ②（18/18 上傳完成！）：</strong>短短幾秒後，原本空白的格子全部自動填滿！可以看到 <code>main</code>、<code>tab</code> 跟 <code>01</code>～<code>16</code> 一次全部通過 LINE 驗證，每張動態貼圖右下角都亮出 ▶ 播放鈕，而且右上角綠色「送出申請」按鈕乖乖留給你親自確認！（點圖可放大）</figcaption>
+        </figure>
+      </section>
+
+      <!-- STEP 8 -->
+      <section class="step" id="step8">
+        <div class="step-header">
+          <span class="step-badge">STEP 8</span>
+          <h2>送出審核前最後 5 分鐘檢查（點一下就能打勾！）</h2>
+        </div>
+        <p>現在你的貼圖已經安穩躺在 LINE Creators Market 的草稿箱裡了！送審前照著下面 5 項逐一點選打勾，就能安心按下綠色「<strong>送出申請</strong>」按鈕：</p>
+
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="checkProgress"></div></div>
+        <ul class="checklist" id="checklist">
+          <li><input type="checkbox" /><span><strong>試播動態效果</strong>：在「貼圖圖片」頁多點幾張右下角的 <strong>▶ 播放鈕</strong>，或按右上角「<strong>預覽</strong>」，確認動畫流暢、沒有破圖。</span></li>
+          <li><input type="checkbox" /><span><strong>改成你喜歡的貼圖名稱</strong>：切到「顯示資訊」把 AI 暫填的英文標題改成你的專屬名字，並點「新增語言 → 繁體中文」補上中文名稱與介紹（台灣朋友才搜尋得到喔！）。</span></li>
+          <li><input type="checkbox" /><span><strong>確認勾選「使用 AI 製作」</strong>：LINE 規定 AI 參與製作的貼圖要誠實勾選，才不會被審核退件。</span></li>
+          <li><input type="checkbox" /><span><strong>設定貼圖售價</strong>：切到「販售價格資訊」選一個你喜歡的價格（例如 NT$30、NT$60 或 NT$90）。</span></li>
+          <li><input type="checkbox" /><span><strong>補齊匯款帳戶資訊並送審</strong>：如果你是第一次上架，畫面上方會有黃色提醒，記得先到左邊選單「<strong>帳號設定頁 ＞ 匯款帳戶資訊</strong>」填好銀行資料，最後按下右上角綠色「<strong>送出申請</strong>」就大功告成啦！</span></li>
+        </ul>
+
+        <h3>🙋 新手常見 Q&amp;A</h3>
+        <details class="faq">
+          <summary>Q1：送出申請後，大概要等多久才會通過上架？</summary>
+          <p>通常 LINE 官方審核大約需要 <strong>1～3 個工作天</strong>。審核通過後會寄 Email 通知你，也會在 LINE 官方帳號「LINE Creators Market」推播提醒，點進去按「上架」就可以買自己的貼圖送親朋好友囉！</p>
+        </details>
+        <details class="faq">
+          <summary>Q2：如果我想把某幾張文字或表情改掉，要全部重做嗎？</summary>
+          <p>完全不用！只要直接跟 Antigravity 說「<code>幫我把第 8 張的字換成『傻眼』，第 12 張衣服換成粉紅色，然後重新打包 ZIP</code>」，它只會改那兩張，幾秒鐘就幫你更新好整包 ZIP！</p>
+        </details>
+        <details class="faq">
+          <summary>Q3：我自己不會寫程式，萬一 Antigravity 執行指令跳出錯誤怎麼辦？</summary>
+          <p>你什麼都不用修！Antigravity 看到錯誤訊息自己就會自動修正重跑（像我們這次第一次跑時有 1 張超過 1MB，它自己就加上無損 Paeth 壓縮演算法，立刻把全部檔案壓到 1MB 以下）。</p>
+        </details>
+      </section>
+
+      <!-- APPENDIX -->
+      <section class="step" id="appendix">
+        <div class="step-header">
+          <span class="step-badge">附錄</span>
+          <h2>全流程 5 句話懶人包（照順序貼上就能從 0 做到上架！）</h2>
+        </div>
+        <p>把這張表存起來，下次幫家人、毛小孩或朋友做貼圖，照著這 5 句依序貼上就搞定：</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:95px;">順序</th>
+                <th>直接貼給 Antigravity 的話</th>
+                <th style="width:90px;">複製</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>① 起手式</strong></td>
+                <td>（先拖進主角照片）貼上 <strong>PROMPT #1</strong>（完整 16 格 2.8 頭身＋繁體立體字＋APNG 規格指令）</td>
+                <td><button class="copy-btn" data-copy="prompt1">複製</button></td>
+              </tr>
+              <tr>
+                <td><strong>② 補張數</strong></td>
+                <td><code>補完剩下 6 張，APNG不用，先靜態的就好</code>（若撞到圖片配額重置時用這句）</td>
+                <td><button class="copy-btn" data-copy="prompt2">複製</button></td>
+              </tr>
+              <tr>
+                <td><strong>③ 轉動態</strong></td>
+                <td><code>把這 16 張全部轉成 LINE 規格 APNG 動態貼圖</code></td>
+                <td><button class="copy-btn" data-copy="prompt3">複製</button></td>
+              </tr>
+              <tr>
+                <td><strong>④ 補封面</strong></td>
+                <td><code>還需要 main.png（240×240） tab.png</code></td>
+                <td><button class="copy-btn" data-copy="prompt4">複製</button></td>
+              </tr>
+              <tr>
+                <td><strong>⑤ 打包上傳</strong></td>
+                <td>先說 <code>幫我打包成可直接批次上傳 LINE 的 ZIP</code> ➜ 再說 <code>你可以幫我連上line幫我傳?</code></td>
+                <td><button class="copy-btn" data-copy="prompt6">複製</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    🎉 恭喜你學會用 <strong>Google Antigravity</strong> 打造專屬 LINE 動態貼圖！本教學網頁與全部 16 格 APNG 皆由本次實戰真實產出，可直接離線瀏覽或分享給朋友。
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox">
+    <img src="" alt="放大預覽" id="lightboxImg" />
+  </div>
+
+  <script>
+    // 1. Live 16-sticker APNG Gallery
+    const stickers = [
+      { id: '01', text: '收到', note: '風衣貝雷帽・敬禮' },
+      { id: '02', text: '好滴～', note: '粉紫針織・比 OK' },
+      { id: '03', text: '謝謝', note: '荷葉襯衫・捧花束' },
+      { id: '04', text: '恭喜', note: '紅金洋裝・拉禮炮' },
+      { id: '05', text: '笑屎', note: '薄荷帽T・爆笑噴淚' },
+      { id: '06', text: 'Hi', note: '條紋丹寧・開心揮手' },
+      { id: '07', text: '我處理', note: '黑金西裝・墨鏡霸氣' },
+      { id: '08', text: '驚！', note: '毛衣圍巾・捧臉驚呆' },
+      { id: '09', text: '太棒了', note: '棒球外套・雙手按讚' },
+      { id: '10', text: '撥髮', note: '酒紅露肩・斜眼甩髮' },
+      { id: '11', text: '小的告辭', note: '現代漢服・抱拳溜走' },
+      { id: '12', text: '小事兒', note: '帥氣皮衣・冰咖揮手' },
+      { id: '13', text: '生日快樂', note: '點點洋裝・皇冠蛋糕' },
+      { id: '14', text: '加油！', note: '黃白外套・熱血握拳' },
+      { id: '15', text: '抱～', note: '毛絨毛衣・張臂討抱' },
+      { id: '16', text: '帶賽', note: '灰帽T破傘・翻白眼' },
+    ];
+
+    const grid = document.getElementById('stickerGrid');
+    function renderGallery(cacheBust = '') {
+      grid.innerHTML = stickers.map(s => `
+        <div class="sticker-card">
+          <img src="assets/stickers/${s.id}.png${cacheBust}" alt="${s.id} ${s.text}" loading="lazy" />
+          <div class="sticker-label">${s.id}. ${s.text}</div>
+          <div class="sticker-note">${s.note}</div>
+        </div>
+      `).join('');
+    }
+    renderGallery();
+
+    // Background theme switcher
+    document.querySelectorAll('.bg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.bg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        grid.className = 'sticker-grid ' + btn.dataset.theme;
+      });
+    });
+
+    // Replay APNG animations
+    document.getElementById('replayAll').addEventListener('click', () => {
+      const ts = '?t=' + Date.now();
+      renderGallery(ts);
+      document.getElementById('heroApng').src = 'assets/stickers/04.png' + ts;
+    });
+
+    // 2. Custom Prompt Builder
+    const bRatio = document.getElementById('bRatio');
+    const bStyle = document.getElementById('bStyle');
+    const bTexts = document.getElementById('bTexts');
+    const customPrompt = document.getElementById('customPrompt');
+
+    function updateCustomPrompt() {
+      customPrompt.textContent =
+`請將這張人物圖片製作一套專屬 16 格 LINE 貼圖。人物設計為 ${bRatio.value.trim()}，人物${bStyle.value.trim()}，依中文的場景變化服裝。每格不同表情、動作、服裝及小道具。
+繁體中文搭配立體字體，字體大、醒目、清楚易讀。不可錯字、遮擋或裁切。
+16 張貼圖文字：${bTexts.value.trim()}
+每張依照中文的語意，自然呈現不同情緒、表情、手勢及動作，例如開心、翻白眼等。
+每張貼圖規格：
+* 16張png圖片。
+* 尺寸 寬320×高270px。完全透明背景。
+* 輸出符合LINE規格的APNG（.png），每張小於1MB。`;
+    }
+    [bRatio, bStyle, bTexts].forEach(el => el.addEventListener('input', updateCustomPrompt));
+    updateCustomPrompt();
+
+    // 3. Copy Prompt Buttons
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const target = document.getElementById(btn.dataset.copy);
+        if (!target) return;
+        const text = target.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        const orig = btn.textContent;
+        btn.textContent = '已複製 ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1600);
+      });
+    });
+
+    // 4. Interactive Checklist
+    const checklist = document.getElementById('checklist');
+    const progressFill = document.getElementById('checkProgress');
+    function updateChecklist() {
+      const items = checklist.querySelectorAll('li');
+      let done = 0;
+      items.forEach(li => {
+        const cb = li.querySelector('input[type="checkbox"]');
+        if (cb.checked) {
+          li.classList.add('done');
+          done++;
+        } else {
+          li.classList.remove('done');
+        }
+      });
+      progressFill.style.width = (done / items.length * 100) + '%';
+    }
+    checklist.querySelectorAll('li').forEach(li => {
+      li.addEventListener('click', (e) => {
+        if (e.target.tagName !== 'INPUT') {
+          const cb = li.querySelector('input[type="checkbox"]');
+          cb.checked = !cb.checked;
+        }
+        updateChecklist();
+      });
+    });
+
+    // 5. Lightbox for images
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('.zoomable').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lb.classList.add('open');
+      });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+
+    // 6. Scroll-spy for TOC
+    const tocLinks = document.querySelectorAll('.toc a');
+    const sections = Array.from(tocLinks).map(a => document.querySelector(a.getAttribute('href')));
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY + 120;
+      let activeIdx = 0;
+      sections.forEach((sec, idx) => {
+        if (sec && sec.offsetTop <= y) activeIdx = idx;
+      });
+      tocLinks.forEach((a, i) => a.classList.toggle('active', i === activeIdx));
+    }, { passive: true });
+  </script>
+</body>
+</html>
